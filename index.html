@@ -159,6 +159,7 @@ function score(picks, res){
   });
   return {pts:pts, right:right, max:pts + left};
 }
+var VERSION = "1797621045504";
 var CFG = {"url":"https://swtzyaanwwreqtxuocoa.supabase.co","key":"sb_publishable_2ZuiuovLrzzliFYxyJWrgQ_hfZFf7pd"};
 function cleanName(s){ return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 20); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -462,6 +463,15 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
 
   if (!ready) { view.innerHTML = '<div class="warn"><b>Almost ready.</b><br>The bracket is still being set up. Check back in a few minutes.</div>'; return; }
   refresh();
+  /* pick up new versions of the site without anyone having to refresh */
+  function checkVersion(){
+    fetch('version.txt?' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).then(function(v){
+      v = v.trim(); var a = document.activeElement;
+      if (v && v !== VERSION && !busy && !(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'))) location.reload();
+    }).catch(function(){});
+  }
+  setInterval(function(){ if (!document.hidden) checkVersion(); }, 60000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) checkVersion(); });
   setInterval(function(){ if (!document.hidden) refresh(); }, 10000);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) refresh(); });
 })();
