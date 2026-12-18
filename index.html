@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Family Bracket"><meta name="theme-color" content="#17623F">
+<title>Family playoff bracket 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>:root{ /* layout: one phone-width column, big tap targets, a yard-line progress strip pinned to the bottom */
+  --bg:#EDF2EC; --card:#FFFFFF; --ink:#12241B; --muted:#52655A; --line:#CBD7CE;
+  --turf:#17623F; --turf-ink:#FFFFFF; --gold:#8A6500; --bad:#B3261E; --soft:#DDE9E0;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Atkinson Hyperlegible",-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0D1913; --card:#16271E; --ink:#EAF2EC; --muted:#A0B3A7; --line:#2D4336;
+  --turf:#46BD82; --turf-ink:#06140C; --gold:#E7B93C; --bad:#FF8A80; --soft:#1E3529}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0D1913; --card:#16271E; --ink:#EAF2EC; --muted:#A0B3A7; --line:#2D4336;
+  --turf:#46BD82; --turf-ink:#06140C; --gold:#E7B93C; --bad:#FF8A80; --soft:#1E3529}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 var(--body);padding-bottom:120px}
+.wrap,header.top,nav#tabs,main{max-width:560px;margin:0 auto;padding-left:16px;padding-right:16px}
+header.top{padding-top:22px;padding-bottom:6px}
+.eyebrow{font:700 15px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--turf)}
+h1{font:800 46px/.95 var(--display);text-transform:uppercase;margin:6px 0 4px;text-wrap:balance}
+header.top p{margin:0;color:var(--muted);font-size:16px}
+nav#tabs{display:flex;gap:8px;position:sticky;top:0;z-index:5;background:var(--bg);padding-top:10px;padding-bottom:10px}
+nav#tabs button{flex:1;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 17px var(--body);cursor:pointer}
+nav#tabs button[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font:800 30px/1 var(--display);text-transform:uppercase;margin:30px 0 4px}
+.rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:6px;margin:34px 0 14px}
+.rh h2{margin:0}.rh span{font:700 18px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.note{color:var(--muted);font-size:16px;margin:6px 0 0}
+label.field{display:block;font-weight:700;margin:18px 0 6px}
+input[type=text],textarea{width:100%;font:18px var(--body);color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px}
+input[type=text]{font-size:22px;min-height:60px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--turf);outline-offset:2px}
+.step{display:flex;gap:12px;align-items:flex-start;margin-top:18px}
+.step i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--turf);color:var(--turf-ink);font:800 20px/34px var(--display);text-align:center;font-style:normal}
+.step div{flex:1}.step b{display:block}
+.game{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.gmeta b{display:block;font:800 22px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.gmeta span{color:var(--muted);font-size:15px}
+.team{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:10px 14px 10px 0;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 21px var(--body);text-align:left;cursor:pointer;overflow:hidden}
+.team::before{content:"";align-self:stretch;width:12px;margin:-10px 0;background:var(--tc,var(--line))}
+.team .seed{flex:none;width:30px;text-align:center;font:700 18px var(--display);color:var(--muted)}
+.team .tn{flex:1;overflow-wrap:anywhere}
+.team .tick{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);font-size:20px;line-height:30px;text-align:center;color:transparent}
+.team.on{background:var(--turf);border-color:var(--turf);color:var(--turf-ink)}
+.team.on .seed{color:var(--turf-ink)}
+.team.on .tick{background:var(--turf-ink);border-color:var(--turf-ink);color:var(--turf)}
+.team.tbd{cursor:default;border-style:dashed;font-weight:400;font-size:17px;color:var(--muted);padding-left:14px}
+.team.tbd::before{display:none}
+.final{font-size:15px;font-weight:700;color:var(--gold)}
+.big{display:block;width:100%;min-height:66px;border:0;border-radius:14px;background:var(--turf);color:var(--turf-ink);font:800 26px var(--display);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.big:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.big.alt{background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+.ok{background:var(--soft);border-left:6px solid var(--turf);border-radius:10px;padding:14px;margin:14px 0}
+.warn{background:var(--soft);border-left:6px solid var(--gold);border-radius:10px;padding:14px;margin:14px 0}
+.small{font:700 16px var(--body);min-height:48px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.small.danger{color:var(--bad);border-color:var(--bad)}
+#field{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:2px solid var(--ink);padding:10px 16px 14px}
+#field .in{max-width:528px;margin:0 auto}
+#field .lab{display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin-bottom:6px}
+#field .lab em{font-style:normal;color:var(--gold)}
+.yards{position:relative;height:22px;border-radius:6px;border:2px solid var(--ink);overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 calc(9.09% - 2px),var(--line) calc(9.09% - 2px) 9.09%)}
+.yards i{position:absolute;inset:0 auto 0 0;background:var(--turf);opacity:.85;transition:width .25s}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
+.legend div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;color:var(--muted)}
+.legend b{display:block;font:800 30px/1 var(--display);color:var(--ink)}
+.row{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;color:var(--ink);font:18px var(--body);text-align:left}
+button.row{cursor:pointer}
+.row .rk{flex:none;width:30px;font:800 26px var(--display);color:var(--muted)}
+.row .who{flex:1;min-width:0}.row .who b{display:block;font-size:20px;overflow-wrap:anywhere}
+.row .who span{font-size:15px;color:var(--muted)}
+.row .pts{flex:none;text-align:right;font:800 38px/1 var(--display);font-variant-numeric:tabular-nums}
+.row .pts small{display:block;font:400 13px var(--body);color:var(--muted)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--tc);margin-right:6px}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:-4px 0 14px;padding:6px 14px}
+.detail div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+.detail div:last-child{border:0}.detail span{color:var(--muted)}
+.detail .y{color:var(--turf);font-weight:700}.detail .n{color:var(--bad);text-decoration:line-through}
+.bar{position:sticky;top:72px;z-index:4;background:var(--bg);padding:8px 0}
+.loading{color:var(--muted);padding:30px 0}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.nm{min-height:64px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 19px/1.15 var(--body);cursor:pointer}
+.nm small{display:block;font:400 13px var(--body);color:var(--muted);margin-top:3px}
+.nm.on{background:var(--turf);border-color:var(--turf);color:var(--turf-ink)}.nm.on small{color:var(--turf-ink)}
+.adv{font-size:16px;font-weight:700;color:var(--turf)}
+.team{padding-left:10px}.team::before{display:none}
+.badge{flex:none;width:58px;height:46px;border-radius:10px;display:grid;place-items:center;font:800 17px/1 var(--display);letter-spacing:.03em;border:2px solid rgba(255,255,255,.55)}
+.team .seed{width:22px}
+.sb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 8px;text-align:center;font-size:13px}
+.sb b{display:block;font:800 40px/1 var(--display);font-variant-numeric:tabular-nums}
+.row.lead{border:3px solid var(--gold)}.row.lead .rk{color:var(--gold)}
+.live{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-top:8px}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--turf)}.live.off i{background:var(--bad)}
+footer{max-width:560px;margin:40px auto 0;padding:0 16px;text-align:center}
+footer button{background:none;border:0;color:var(--muted);font:15px var(--body);text-decoration:underline;min-height:44px;cursor:pointer}
+input[type=password]{width:100%;font:22px var(--body);color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;min-height:60px}
+</style></head><body>
+<header class="top"><div class="eyebrow">College Football Playoff 2026-27</div><h1>Family Bracket</h1>
+<p>12 teams. 11 games. Tap who you think wins.</p><div class="live" id="live"><i></i><span>Loading…</span></div></header>
+<nav id="tabs" aria-label="Sections"></nav><main id="view"><p class="loading">Loading the bracket…</p></main>
+<footer><button type="button" data-act="boss">Commissioner</button></footer>
+<script>/* Family playoff bracket. The pool (entries, results) lives as JSON inside this page.
+   The commissioner's Publish button rebuilds the page with new JSON and saves it for everyone. */
+var TEAMS = {
+  UGA:{n:'Georgia',s:1,c:'#BA0C2F',a:'UGA',bg:'#BA0C2F',fg:'#fff'}, UTA:{n:'Utah',s:2,c:'#CC0000',a:'UTAH',bg:'#CC0000',fg:'#fff'}, ND:{n:'Notre Dame',s:3,c:'#C99700',a:'ND',bg:'#0C2340',fg:'#E0B63A'},
+  WF:{n:'Wake Forest',s:4,c:'#9E7E38',a:'WAKE',bg:'#1A1A1A',fg:'#C9A85C'}, TEX:{n:'Texas',s:5,c:'#BF5700',a:'TEX',bg:'#BF5700',fg:'#fff'}, TEN:{n:'Tennessee',s:6,c:'#FF8200',a:'TENN',bg:'#FF8200',fg:'#1A1A1A'},
+  MIA:{n:'Miami',s:7,c:'#00703C',a:'MIA',bg:'#005030',fg:'#FF9A4D'}, BYU:{n:'BYU',s:8,c:'#0062B8',a:'BYU',bg:'#002E5D',fg:'#fff'}, IND:{n:'Indiana',s:9,c:'#990000',a:'IND',bg:'#990000',fg:'#F4E9D8'},
+  TTU:{n:'Texas Tech',s:10,c:'#CC0000',a:'TTU',bg:'#1A1A1A',fg:'#FF4D4D'}, IOW:{n:'Iowa',s:11,c:'#FFCD00',a:'IOWA',bg:'#1A1A1A',fg:'#FFCD00'}, BSU:{n:'Boise State',s:12,c:'#0033A0',a:'BSU',bg:'#0033A0',fg:'#FF8A3D'}
+};
+/* a / b are a team id, or the number of the game whose winner plays here */
+var G = [
+  {r:0,a:'IND',b:'BYU',w:'Fri, Dec 18 at 8:00 PM ET',p:'Provo, Utah'},
+  {r:0,a:'IOW',b:'TEN',w:'Sat, Dec 19 at 12:00 PM ET',p:'Knoxville, Tennessee'},
+  {r:0,a:'BSU',b:'TEX',w:'Sat, Dec 19 at 3:30 PM ET',p:'Austin, Texas'},
+  {r:0,a:'TTU',b:'MIA',w:'Sat, Dec 19 at 7:30 PM ET',p:'Miami Gardens, Florida'},
+  {r:1,t:'Peach Bowl',a:'UGA',b:0,w:'Fri, Jan 1 at 4:00 PM ET',p:'Atlanta'},
+  {r:1,t:'Rose Bowl',a:'WF',b:2,w:'Fri, Jan 1 at 8:00 PM ET',p:'Pasadena, California'},
+  {r:1,t:'Fiesta Bowl',a:'UTA',b:3,w:'Wed, Dec 30 at 7:30 PM ET',p:'Glendale, Arizona'},
+  {r:1,t:'Cotton Bowl',a:'ND',b:1,w:'Fri, Jan 1 at 12:00 PM ET',p:'Arlington, Texas'},
+  {r:2,t:'Orange Bowl',a:4,b:5,w:'Thu, Jan 14 at 7:30 PM ET',p:'Miami Gardens, Florida'},
+  {r:2,t:'Sugar Bowl',a:7,b:6,w:'Fri, Jan 15 at 7:30 PM ET',p:'New Orleans'},
+  {r:3,t:'National Championship',a:8,b:9,w:'Mon, Jan 25 at 7:30 PM ET',p:'Las Vegas'}
+];
+var ROUNDS = ['First round','Quarterfinals','Semifinals','Championship'];
+var PTS = [1,2,4,8];
+var TAG = 'CFP26';
+var ROSTER = ['Roy','Lynda','Lauren','Gordon','Baker','Claire','Caroline','Ladson','Lucile','Nora','Hudson','Vivian','Evelyn','Baby Jack','Jack','Cole Gentes','Craig Novack'];
+var GUESTS = {'Cole Gentes':1,'Craig Novack':1};
+
+function side(arr, x){ return typeof x === 'string' ? x : (arr[x] || null); }
+function gameName(arr, g){
+  if (G[g].t) return G[g].t;
+  return TEAMS[G[g].a].n + ' at ' + TEAMS[G[g].b].n;
+}
+function setPick(arr, g, team, canClear){
+  arr[g] = (canClear && arr[g] === team) ? null : team;
+  for (var i = 4; i < G.length; i++)
+    if (arr[i] && arr[i] !== side(arr, G[i].a) && arr[i] !== side(arr, G[i].b)) arr[i] = null;
+}
+function validPicks(p){
+  if (!Array.isArray(p) || p.length !== G.length) return false;
+  for (var i = 0; i < G.length; i++)
+    if (!TEAMS[p[i]] || (p[i] !== side(p, G[i].a) && p[i] !== side(p, G[i].b))) return false;
+  return true;
+}
+function score(picks, res){
+  var out = {}, pts = 0, right = 0, left = 0;
+  G.forEach(function(g, i){ if (res[i]) { var A = side(res, g.a), B = side(res, g.b); out[res[i] === A ? B : A] = 1; } });
+  G.forEach(function(g, i){
+    if (res[i]) { if (picks[i] === res[i]) { pts += PTS[g.r]; right++; } }
+    else if (picks[i] && !out[picks[i]]) left += PTS[g.r];
+  });
+  return {pts:pts, right:right, max:pts + left};
+}
+var CFG = {"url":"https://swtzyaanwwreqtxuocoa.supabase.co","key":"sb_publishable_2ZuiuovLrzzliFYxyJWrgQ_hfZFf7pd"};
+function cleanName(s){ return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 20); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+(function(){
+  var state = {entries:[], results:G.map(function(){ return null; }), closed:false, tb_actual:null};
+  var draft = {name:'', tb:null, picks:G.map(function(){ return null; })};
+  var loaded = false, online = true, stamp = '', lastJson = '';
+  var pin = null, boss = false, all = [], sentAs = null, sendNote = null, busy = false;
+  var openRow = null, armed = null, tab = 'picks', msg = '';
+  var $ = function(id){ return document.getElementById(id); };
+  var view = $('view'), tabs = $('tabs');
+  var ready = /^https?:\/\//.test(CFG.url) && CFG.key.length > 20;
+
+  function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
+  var token = store('fb-token');
+  if (!token) { token = 'd-' + Math.random().toString(36).slice(2) + Date.now().toString(36) + Math.random().toString(36).slice(2); store('fb-token', token); }
+  function saveDraft(){ store('fb-draft', JSON.stringify(draft)); }
+  (function(){
+    var got = null; try { got = JSON.parse(store('fb-draft')); } catch (e) {}
+    if (got && Array.isArray(got.picks) && got.picks.length === G.length) {
+      draft.name = cleanName(got.name); draft.tb = (+got.tb > 0 && +got.tb < 300) ? Math.round(+got.tb) : null;
+      got.picks.forEach(function(t, i){ if (TEAMS[t] && (t === side(draft.picks, G[i].a) || t === side(draft.picks, G[i].b))) draft.picks[i] = t; });
+    }
+    sentAs = store('fb-sent'); pin = store('fb-pin');
+  })();
+
+  function rpc(fn, args){
+    return fetch(CFG.url.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, {method:'POST', cache:'no-store',
+      headers:{'Content-Type':'application/json', apikey:CFG.key, Authorization:'Bearer ' + CFG.key}, body:JSON.stringify(args || {})})
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+  }
+  function admin(action, data){ return rpc('fb_admin', {p_pin:pin, p_action:action, p_data:data || {}}); }
+  function clean(list, needPicks){
+    return (Array.isArray(list) ? list : []).filter(function(e){ return e && typeof e.name === 'string' && (!needPicks || validPicks(e.picks)); })
+      .map(function(e){ return {name:cleanName(e.name), picks:validPicks(e.picks) ? e.picks : null, tb:(+e.tb > 0 && +e.tb < 300) ? +e.tb : null}; });
+  }
+  function refresh(force){
+    if (!ready) return Promise.resolve();
+    var jobs = [rpc('fb_get')];
+    if (pin) jobs.push(admin('all'));
+    return Promise.all(jobs).then(function(r){
+      var s = r[0] || {};
+      state = {closed:!!s.closed, tb_actual:+s.tb_actual > 0 ? +s.tb_actual : null,
+        results:G.map(function(_, i){ var t = (s.results || [])[i]; return TEAMS[t] ? t : null; }), entries:clean(s.entries, false)};
+      if (pin) { if (r[1] && r[1].ok) { boss = true; all = clean(r[1].entries, true); } else { boss = false; pin = null; store('fb-pin', null); } }
+      online = true; stamp = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+      var j = JSON.stringify([state, all, boss]), changed = j !== lastJson; lastJson = j;
+      var first = !loaded; loaded = true;
+      if (first) { tab = location.hash === '#standings' ? 'standings' : (state.closed ? 'standings' : 'picks'); drawTabs(); draw(); }
+      else if (changed || force) softDraw();
+      drawLive();
+    }).catch(function(){ online = false; drawLive(); if (!loaded) view.innerHTML = '<div class="warn"><b>Could not load the bracket.</b><br>Check your internet connection. This page will keep trying.</div>'; });
+  }
+  function softDraw(){
+    var a = document.activeElement, typing = a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA');
+    drawTabs();
+    if (tab === 'picks') { if (state.closed && !boss) draw(); else if ($('names')) { drawNames(); drawGames(); } else draw(); }
+    else if (!typing) { var y = window.scrollY; draw(); window.scrollTo(0, y); }
+  }
+  function drawLive(){
+    var el = $('live'); if (!el) return;
+    el.className = 'live' + (online ? '' : ' off');
+    el.lastChild.textContent = online ? 'Live. Updated ' + stamp : 'No connection. Trying again…';
+  }
+  function count(arr){ return arr.filter(Boolean).length; }
+  function has(n){ return state.entries.some(function(e){ return e.name.toLowerCase() === n.toLowerCase(); }); }
+  function waiting(){ return ROSTER.filter(function(n){ return !has(n); }); }
+
+  /* ---------- shared pieces ---------- */
+  function teamBtn(g, t, sel, act){
+    var T = TEAMS[t];
+    return '<button type="button" class="team' + (sel ? ' on' : '') + '" data-act="' + act + '" data-g="' + g + '" data-t="' + t + '" aria-pressed="' + (sel ? 'true' : 'false') +
+      '"><span class="badge" style="background:' + T.bg + ';color:' + T.fg + '" aria-hidden="true">' + T.a + '</span><span class="seed">' + T.s + '</span><span class="tn">' + esc(T.n) +
+      '</span><span class="tick" aria-hidden="true">✓</span></button>';
+  }
+  function slot(arr, g, x, act){
+    var t = side(arr, x);
+    if (t) return teamBtn(g, t, arr[g] === t, act);
+    return '<div class="team tbd">Winner of the ' + esc(gameName(arr, x)) + (G[x].t ? '' : ' game') + '</div>';
+  }
+  function card(arr, g, act){
+    var fin = act === 'pick' && state.results[g] ? '<div class="final">Final: ' + esc(TEAMS[state.results[g]].n) + ' won</div>' : '';
+    var nx = -1; G.forEach(function(x, i){ if (x.a === g || x.b === g) nx = i; });
+    if (act === 'pick' && arr[g]) fin = '<div class="adv">' + esc(TEAMS[arr[g]].n) + (nx < 0 ? ' is your national champion' : ' moves on to the ' + esc(G[nx].t)) + '</div>' + fin;
+    return '<section class="game"><div class="gmeta"><b>' + esc(gameName(arr, g)) + '</b><span>' + G[g].w + ' · ' + G[g].p +
+      '</span></div>' + slot(arr, g, G[g].a, act) + slot(arr, g, G[g].b, act) + fin + '</section>';
+  }
+  function rounds(arr, act){
+    var h = '';
+    ROUNDS.forEach(function(name, r){
+      h += '<div class="rh"><h2>' + name + '</h2><span>' + PTS[r] + (PTS[r] === 1 ? ' point' : ' points') + ' each</span></div>';
+      G.forEach(function(g, i){ if (g.r === r) h += card(arr, i, act); });
+    });
+    return h;
+  }
+
+  /* ---------- tabs ---------- */
+  function drawTabs(){
+    var list = [['picks','Make picks'],['standings','Scoreboard']];
+    if (boss) list.push(['commissioner','Commissioner']);
+    tabs.innerHTML = list.map(function(t){
+      return '<button type="button" data-tab="' + t[0] + '"' + (tab === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + '</button>';
+    }).join('');
+  }
+  function go(t){
+    tab = (t === 'commissioner' && !boss) ? 'unlock' : t; msg = '';
+    try { history.replaceState(null, '', '#' + (tab === 'standings' ? 'standings' : 'picks')); } catch (e) {}
+    drawTabs(); draw(); window.scrollTo(0, 0);
+  }
+  function draw(){
+    var f = $('field'); if (f) f.remove();
+    if (tab === 'standings') drawStandings();
+    else if (tab === 'commissioner' && boss) drawBoss();
+    else if (tab === 'unlock') drawUnlock();
+    else drawPicks();
+  }
+
+  /* ---------- make picks ---------- */
+  function drawPicks(){
+    if (state.closed && !boss) {
+      view.innerHTML = '<div class="warn"><b>Picks are closed.</b><br>The games have started. Tap Scoreboard to see how everyone is doing.</div>' +
+        '<button type="button" class="big" data-tab="standings">See the scoreboard</button>';
+      return;
+    }
+    view.innerHTML =
+      '<div class="step"><i>1</i><div><b>Tap your name</b></div></div><div class="names" id="names"></div>' +
+      '<div class="step"><i>2</i><div><b>Tap the winner of every game</b><span class="note">The team you tap turns green. Tap the other team to change your mind.</span></div></div>' +
+      '<div id="games"></div>' +
+      '<div class="step"><i>3</i><div><b>Guess the tiebreaker</b><span class="note">How many total points will both teams score in the championship game? A 31 to 24 final would be 55.</span>' +
+      '<label class="field" for="tb">Total points in the title game</label><input type="text" id="tb" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Example: 55"></div></div>' +
+      '<div class="step"><i>4</i><div><b>Send your picks</b></div></div><div id="send"></div>';
+    drawNames();
+    $('tb').value = draft.tb || '';
+    $('tb').addEventListener('input', function(e){ var v = parseInt(e.target.value.replace(/\D/g, ''), 10); draft.tb = (v > 0 && v < 300) ? v : null; sendNote = null; saveDraft(); drawSend(); });
+    var f = document.createElement('div'); f.id = 'field';
+    f.innerHTML = '<div class="in"><div class="lab"><span id="plab"></span><em id="pmsg"></em></div><div class="yards"><i id="pbar"></i></div></div>';
+    document.body.appendChild(f);
+    drawGames();
+  }
+  function drawNames(){
+    $('names').innerHTML = ROSTER.map(function(n){
+      var sub = has(n) ? 'Picks are in ✓' : (GUESTS[n] ? 'Guest picker' : '');
+      return '<button type="button" class="nm' + (draft.name === n ? ' on' : '') + '" data-act="who" data-n="' + esc(n) + '" aria-pressed="' + (draft.name === n) + '">' +
+        esc(n) + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
+    }).join('');
+  }
+  function drawGames(){
+    $('games').innerHTML = rounds(draft.picks, 'pick');
+    var n = count(draft.picks);
+    $('plab').textContent = n + ' of ' + G.length + ' games picked';
+    $('pmsg').textContent = n === G.length ? 'Touchdown! All done.' : (G.length - n) + ' to go';
+    $('pbar').style.width = (n / G.length * 100) + '%';
+    drawSend();
+  }
+  function drawSend(){
+    var box = $('send'); if (!box) return;
+    var n = count(draft.picks), full = n === G.length, named = !!draft.name, ok = full && named && !!draft.tb;
+    var mine = sentAs && sentAs === draft.name && has(draft.name), h = '';
+    if (sendNote) h += '<div class="' + sendNote[0] + '">' + sendNote[1] + '</div>';
+    else if (!named) h += '<div class="warn">Scroll to the top and tap your name.</div>';
+    else if (!full) h += '<div class="warn">Pick all 11 games first. You have ' + (G.length - n) + ' to go.</div>';
+    else if (!draft.tb) h += '<div class="warn">Last thing. Type your tiebreaker guess in the box just above.</div>';
+    else h += '<div class="ok"><b>' + esc(draft.name) + ', your champion is ' + esc(TEAMS[draft.picks[10]].n) + '.</b><br>' +
+      (mine ? 'Your picks are already in. Tap the button to send any changes.' : 'Tap the green button and you are done.') + '</div>';
+    h += '<button type="button" class="big" data-act="send"' + (ok && !busy ? '' : ' disabled') + '>' + (busy ? 'Sending…' : mine ? 'Update my picks' : 'Send my picks') + '</button>';
+    if (boss) h += '<p class="note" style="margin-top:18px">Commissioner: this also works for anyone who tells you their picks. Tap their name at the top first.</p>';
+    box.innerHTML = h;
+  }
+  function send(){
+    if (busy) return;
+    busy = true; sendNote = null; drawSend();
+    var e = {name:draft.name, picks:draft.picks.slice(), tb:draft.tb};
+    var job = boss ? admin('put', e).then(function(r){ return r && r.ok ? 'ok' : 'pin'; })
+      : rpc('fb_submit', {p_name:e.name, p_picks:e.picks, p_tb:e.tb, p_token:token});
+    job.then(function(res){
+      busy = false;
+      if (res === 'ok') {
+        if (!boss) { sentAs = e.name; store('fb-sent', sentAs); }
+        sendNote = ['ok', '<b>Got it! Picks for ' + esc(e.name) + ' are in.</b><br>All done. They can be changed any time before the first kickoff.'];
+      }
+      else if (res === 'closed') sendNote = ['warn', '<b>Picks are closed.</b> The games have started, so nothing was changed.'];
+      else if (res === 'taken') sendNote = ['warn', '<b>Picks for ' + esc(e.name) + ' were already sent from another phone.</b><br>If that was you, use that phone to change them, or ask Jack to reset your name.'];
+      else sendNote = ['warn', '<b>That did not go through.</b> Please try again.'];
+      refresh(true); drawSend();
+    }, function(){ busy = false; sendNote = ['warn', '<b>No connection.</b> Your picks are saved on this phone. Tap the button again in a moment.']; drawSend(); });
+  }
+
+  /* ---------- scoreboard ---------- */
+  function drawStandings(){
+    var p = state, act = p.tb_actual, nfin = count(p.results), shown = p.closed;
+    var rows = p.entries.map(function(e){
+      var s = e.picks ? score(e.picks, p.results) : {pts:0, right:0, max:0};
+      return {e:e, pts:s.pts, max:s.max, off:(act && e.tb) ? Math.abs(e.tb - act) : 999};
+    });
+    rows.sort(function(a, b){ return b.pts - a.pts || (act ? a.off - b.off : 0) || b.max - a.max || a.e.name.localeCompare(b.e.name); });
+    var h = '<h2>Scoreboard</h2><div class="sb"><div><b>' + nfin + '</b>of 11 games final</div><div><b>' + rows.length + '</b>of ' + ROSTER.length +
+      ' brackets in</div><div><b>' + (rows.length && nfin && shown ? rows[0].pts : 0) + '</b>points to lead</div></div>';
+    if (!rows.length) h += '<p class="note">No brackets are in yet. Be the first.</p><p><button type="button" class="big" data-tab="picks">Make my picks</button></p>';
+    else if (!shown) {
+      h += '<p class="note">Everyone\'s picks stay hidden until the games start.</p>';
+      rows.forEach(function(r){ h += '<div class="row"><div class="who"><b>' + esc(r.e.name) + '</b><span>Bracket is in</span></div><div class="pts">✓</div></div>'; });
+    } else {
+      h += '<p class="note">Tap a name to see that bracket.</p>';
+      if (act) h += '<p class="note">Title game total: ' + act + ' points. Ties go to the closest guess.</p>';
+      var rank = 0, last = null;
+      rows.forEach(function(r, i){
+        if (!r.e.picks) return;
+        var key = r.pts + (act ? '/' + r.off : '');
+        if (key !== last) { rank = i + 1; last = key; }
+        var ch = TEAMS[r.e.picks[10]], open = openRow === r.e.name;
+        h += '<button type="button" class="row' + (rank === 1 && nfin ? ' lead' : '') + '" data-act="open" data-n="' + esc(r.e.name) + '" aria-expanded="' + open + '"><div class="rk">' + rank +
+          '</div><div class="who"><b>' + esc(r.e.name) + '</b><span><i class="dot" style="--tc:' + ch.c + '"></i>' + esc(ch.n) + ' to win it all' +
+          (r.e.tb ? '<br>Tiebreaker guess: ' + r.e.tb + (act ? ' (off by ' + r.off + ')' : '') : '') + '</span></div>' +
+          '<div class="pts">' + r.pts + '<small>' + r.max + ' possible</small></div></button>';
+        if (open) {
+          h += '<div class="detail">';
+          G.forEach(function(g, i){
+            var res = p.results[i], pk = r.e.picks[i], cls = res ? (res === pk ? 'y' : 'n') : '';
+            h += '<div><span>' + esc(g.t || 'First round, game ' + (i + 1)) + '</span><b class="' + cls + '">' + esc(TEAMS[pk].n) + (res === pk ? ' +' + PTS[g.r] : '') + '</b></div>';
+          });
+          h += '</div>';
+        }
+      });
+    }
+    var wait = waiting();
+    if (wait.length && !p.closed) h += '<div class="warn"><b>Still waiting on ' + wait.length + ':</b> ' + esc(wait.join(', ')) + '</div>';
+    h += '<h2>How scoring works</h2><p class="note">Each round is worth double the one before, so the later games matter most. A perfect bracket is 28 points. If two people tie, the one whose guess is closest to the total points scored in the championship game wins.</p><div class="legend">';
+    ROUNDS.forEach(function(name, r){ h += '<div><b>' + PTS[r] + '</b>' + name + '</div>'; });
+    h += '</div>';
+    var done = G.map(function(g, i){ return p.results[i] ? '<div><span>' + esc(gameName(p.results, i)) + '</span><b>' + esc(TEAMS[p.results[i]].n) + '</b></div>' : ''; }).join('');
+    if (done) h += '<h2>Winners so far</h2><div class="detail" style="margin-top:12px">' + done + '</div>';
+    view.innerHTML = h;
+  }
+
+  /* ---------- commissioner ---------- */
+  function drawUnlock(){
+    view.innerHTML = '<h2>Commissioner</h2><p class="note">This part is only for the person running the pool.</p>' + (msg ? '<div class="warn">' + esc(msg) + '</div>' : '') +
+      '<label class="field" for="pin">Commissioner PIN</label><input type="password" id="pin" autocomplete="off">' +
+      '<p><button type="button" class="big" data-act="unlock">Unlock</button></p>';
+  }
+  function save(patch){
+    var data = {closed:state.closed, results:state.results, tb_actual:state.tb_actual};
+    for (var k in patch) data[k] = patch[k];
+    state.closed = data.closed; state.results = data.results; state.tb_actual = data.tb_actual;
+    msg = ''; var y = window.scrollY; drawBoss(); window.scrollTo(0, y);
+    admin('save', data).then(function(r){ if (!r || !r.ok) throw 0; refresh(true); }, function(){ throw 0; })
+      .catch(function(){ msg = 'That change did not save. Check your connection and try again.'; refresh(true).then(function(){ if (tab === 'commissioner') drawBoss(); }); });
+  }
+  function drawBoss(){
+    var h = '<h2>Commissioner</h2><p class="note">Only you see this tab. Every change here saves right away and shows up on everyone\'s phone within a few seconds.</p>';
+    if (msg) h += '<div class="warn">' + esc(msg) + '</div>';
+    var wait = waiting();
+    h += wait.length ? '<div class="warn"><b>Still waiting on ' + wait.length + ':</b> ' + esc(wait.join(', ')) + '</div>' : '<div class="ok"><b>All ' + ROSTER.length + ' brackets are in.</b></div>';
+    h += '<h2>Lock the pool</h2><p class="note">Close picks once the first game kicks off. Closing also shows everyone each other\'s brackets.</p>' +
+      '<p><button type="button" class="big' + (state.closed ? ' alt' : '') + '" data-act="lock">' + (state.closed ? 'Picks are closed. Tap to reopen' : 'Close picks now') + '</button></p>';
+    h += '<h2>Brackets in the pool (' + all.length + ')</h2>';
+    if (!all.length) h += '<p class="note">None yet.</p>';
+    all.forEach(function(e){
+      h += '<div class="row"><div class="who"><b>' + esc(e.name) + '</b><span>Champion: ' + esc(TEAMS[e.picks[10]].n) + (e.tb ? ' · Tiebreaker: ' + e.tb : '') + '</span></div>' +
+        '<button type="button" class="small danger" data-act="remove" data-n="' + esc(e.name) + '">' + (armed === e.name ? 'Tap again to remove' : 'Remove') + '</button></div>';
+    });
+    h += '<p class="note">Removing a bracket lets that person send picks again from any phone.</p>';
+    h += '<h2>Enter winners</h2><p class="note">After each game, tap the team that won. Tap it again to undo.</p>' + rounds(state.results, 'result');
+    h += '<h2>Tiebreaker</h2><label class="field" for="tbfinal">Total points scored in the championship game</label>' +
+      '<input type="text" id="tbfinal" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Fill in after the title game" value="' + (state.tb_actual || '') + '">' +
+      '<p><button type="button" class="big alt" data-act="tbset">Save the total</button></p>' +
+      '<p><button type="button" class="small" data-act="signout">Lock the Commissioner tab on this phone</button></p>';
+    view.innerHTML = h;
+  }
+
+  /* ---------- clicks ---------- */
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.tab) return go(b.dataset.tab);
+    var act = b.dataset.act, g = +b.dataset.g, t = b.dataset.t, n = b.dataset.n;
+    if (act !== 'remove') armed = null;
+    if (act === 'who') { draft.name = n; sendNote = null; saveDraft(); drawNames(); drawSend(); }
+    else if (act === 'pick') { setPick(draft.picks, g, t, false); sendNote = null; saveDraft(); drawGames(); }
+    else if (act === 'send') send();
+    else if (act === 'open') { openRow = openRow === n ? null : n; drawStandings(); }
+    else if (act === 'boss') go('commissioner');
+    else if (act === 'unlock') {
+      var v = $('pin').value; if (!v) return;
+      pin = v; msg = 'Checking…'; drawUnlock();
+      admin('all').then(function(r){
+        if (r && r.ok) { boss = true; store('fb-pin', pin); all = clean(r.entries, true); tab = 'commissioner'; msg = ''; drawTabs(); draw(); }
+        else { pin = null; msg = 'That PIN did not work. Try again.'; drawUnlock(); }
+      }, function(){ pin = null; msg = 'No connection. Try again.'; drawUnlock(); });
+    }
+    else if (!boss) return;
+    else if (act === 'remove') {
+      if (armed === n) { armed = null; all = all.filter(function(e){ return e.name !== n; }); drawBoss(); admin('delete', {name:n}).then(function(){ refresh(true); }, function(){ refresh(true); }); }
+      else { armed = n; drawBoss(); }
+    }
+    else if (act === 'lock') save({closed:!state.closed});
+    else if (act === 'result') { var r = state.results.slice(); setPick(r, g, t, true); save({results:r}); }
+    else if (act === 'tbset') { var x = parseInt($('tbfinal').value.replace(/\D/g, ''), 10); save({tb_actual:(x > 0 && x < 300) ? x : null}); }
+    else if (act === 'signout') { pin = null; boss = false; all = []; store('fb-pin', null); go('picks'); }
+  });
+
+  if (!ready) { view.innerHTML = '<div class="warn"><b>Almost ready.</b><br>The bracket is still being set up. Check back in a few minutes.</div>'; return; }
+  refresh();
+  setInterval(function(){ if (!document.hidden) refresh(); }, 10000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) refresh(); });
+})();
+</script></body></html>
