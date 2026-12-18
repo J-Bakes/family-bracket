@@ -129,7 +129,7 @@ var G = [
   {r:3,t:'National Championship',a:8,b:9,w:'Mon, Jan 25 at 7:30 PM ET',p:'Las Vegas'}
 ];
 var ROUNDS = ['First round','Quarterfinals','Semifinals','Championship'];
-var PTS = [1,2,4,8];
+var PTS = [2,3,5,6];
 var TAG = 'CFP26';
 var ROSTER = ['Roy','Lynda','Lauren','Gordon','Baker','Claire','Caroline','Ladson','Lucile','Nora','Hudson','Vivian','Evelyn','Baby Jack','Jack','Cole Gentes','Craig Novack'];
 var GUESTS = {'Cole Gentes':1,'Craig Novack':1};
@@ -386,7 +386,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
     }
     var wait = waiting();
     if (wait.length && !p.closed) h += '<div class="warn"><b>Still waiting on ' + wait.length + ':</b> ' + esc(wait.join(', ')) + '</div>';
-    h += '<h2>How scoring works</h2><p class="note">Each round is worth double the one before, so the later games matter most. A perfect bracket is 28 points. If two people tie, the one whose guess is closest to the total points scored in the championship game wins.</p><div class="legend">';
+    h += '<h2>How scoring works</h2><p class="note">Every round is worth more than the one before it, so the later games matter most. A perfect bracket is ' + G.reduce(function(t, g){ return t + PTS[g.r]; }, 0) + ' points. If two people tie, the one whose guess is closest to the total points scored in the championship game wins.</p><div class="legend">';
     ROUNDS.forEach(function(name, r){ h += '<div><b>' + PTS[r] + '</b>' + name + '</div>'; });
     h += '</div>';
     var done = G.map(function(g, i){ return p.results[i] ? '<div><span>' + esc(gameName(p.results, i)) + '</span><b>' + esc(TEAMS[p.results[i]].n) + '</b></div>' : ''; }).join('');
