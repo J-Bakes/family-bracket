@@ -101,9 +101,13 @@ button.row{cursor:pointer}
 footer{max-width:560px;margin:40px auto 0;padding:0 16px;text-align:center}
 footer button{background:none;border:0;color:var(--muted);font:15px var(--body);text-decoration:underline;min-height:44px;cursor:pointer}
 input[type=password]{width:100%;font:22px var(--body);color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;min-height:60px}
+.team.ro{cursor:default}.team.ro:not(.on){opacity:.6}
+.pk{flex:none;font:700 13px var(--body);background:var(--turf-ink);color:var(--turf);border-radius:999px;padding:5px 10px}
+.st{font-size:16px;font-weight:700;color:var(--muted)}.st.y{color:var(--turf)}.st.n{color:var(--bad)}
+#bk{scroll-margin-top:80px}
 </style></head><body>
 <header class="top"><div class="eyebrow">College Football Playoff 2026-27</div><h1>Family Bracket</h1>
-<p>12 teams. 11 games. Tap who you think wins.</p><div class="live" id="live"><i></i><span>Loading…</span></div></header>
+<p>12 teams. 11 games. One family champion.</p><div class="live" id="live"><i></i><span>Loading…</span></div></header>
 <nav id="tabs" aria-label="Sections"></nav><main id="view"><p class="loading">Loading the bracket…</p></main>
 <footer><button type="button" data-act="boss">Commissioner</button></footer>
 <script>/* Family playoff bracket. The pool (entries, results) lives as JSON inside this page.
@@ -159,7 +163,7 @@ function score(picks, res){
   });
   return {pts:pts, right:right, max:pts + left};
 }
-var VERSION = "1797775451066";
+var VERSION = "1797776240051";
 var CFG = {"url":"https://swtzyaanwwreqtxuocoa.supabase.co","key":"sb_publishable_2ZuiuovLrzzliFYxyJWrgQ_hfZFf7pd"};
 function cleanName(s){ return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 20); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -169,7 +173,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
   var draft = {name:'', tb:null, picks:G.map(function(){ return null; })};
   var loaded = false, online = true, stamp = '', lastJson = '';
   var pin = null, boss = false, all = [], sentAs = null, sendNote = null, busy = false;
-  var openRow = null, armed = null, tab = 'picks', msg = '';
+  var viewName = null, armed = null, tab = 'picks', msg = '';
   var $ = function(id){ return document.getElementById(id); };
   var view = $('view'), tabs = $('tabs');
   var ready = /^https?:\/\//.test(CFG.url) && CFG.key.length > 20;
@@ -209,7 +213,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
       online = true; stamp = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
       var j = JSON.stringify([state, all, boss]), changed = j !== lastJson; lastJson = j;
       var first = !loaded; loaded = true;
-      if (first) { tab = location.hash === '#standings' ? 'standings' : (state.closed ? 'standings' : 'picks'); drawTabs(); draw(); }
+      if (first) { tab = state.closed ? (location.hash === '#brackets' ? 'brackets' : 'standings') : (location.hash === '#standings' ? 'standings' : 'picks'); drawTabs(); draw(); }
       else if (changed || force) softDraw();
       drawLive();
     }).catch(function(){ online = false; drawLive(); if (!loaded) view.innerHTML = '<div class="warn"><b>Could not load the bracket.</b><br>Check your internet connection. This page will keep trying.</div>'; });
@@ -217,7 +221,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
   function softDraw(){
     var a = document.activeElement, typing = a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA');
     drawTabs();
-    if (tab === 'picks') { if (state.closed && !boss) draw(); else if ($('names')) { drawNames(); drawGames(); } else draw(); }
+    if (tab === 'picks' && !state.closed && $('names')) { drawNames(); drawGames(); }
     else if (!typing) { var y = window.scrollY; draw(); window.scrollTo(0, y); }
   }
   function drawLive(){
@@ -259,7 +263,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
 
   /* ---------- tabs ---------- */
   function drawTabs(){
-    var list = [['picks','Make picks'],['standings','Scoreboard']];
+    var list = state.closed ? [['standings','Scoreboard'],['brackets','Brackets']] : [['picks','Make picks'],['standings','Scoreboard']];
     if (boss) list.push(['commissioner','Commissioner']);
     tabs.innerHTML = list.map(function(t){
       return '<button type="button" data-tab="' + t[0] + '"' + (tab === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + '</button>';
@@ -267,12 +271,16 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
   }
   function go(t){
     tab = (t === 'commissioner' && !boss) ? 'unlock' : t; msg = '';
-    try { history.replaceState(null, '', '#' + (tab === 'standings' ? 'standings' : 'picks')); } catch (e) {}
+    if (state.closed && tab === 'picks') tab = 'brackets';
+    try { history.replaceState(null, '', '#' + (tab === 'brackets' ? 'brackets' : 'standings')); } catch (e) {}
     drawTabs(); draw(); window.scrollTo(0, 0);
   }
   function draw(){
     var f = $('field'); if (f) f.remove();
+    if (state.closed && tab === 'picks') tab = 'standings';
+    if (!state.closed && tab === 'brackets') tab = 'picks';
     if (tab === 'standings') drawStandings();
+    else if (tab === 'brackets') drawBrackets();
     else if (tab === 'commissioner' && boss) drawBoss();
     else if (tab === 'unlock') drawUnlock();
     else drawPicks();
@@ -280,7 +288,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
 
   /* ---------- make picks ---------- */
   function drawPicks(){
-    if (state.closed && !boss) {
+    if (state.closed) {
       view.innerHTML = '<div class="warn"><b>Picks are closed.</b><br>The games have started. Tap Scoreboard to see how everyone is doing.</div>' +
         '<button type="button" class="big" data-tab="standings">See the scoreboard</button>';
       return;
@@ -349,49 +357,79 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
   }
 
   /* ---------- scoreboard ---------- */
-  function drawStandings(){
-    var p = state, act = p.tb_actual, nfin = count(p.results), shown = p.closed;
+  function ranking(){
+    var p = state, act = p.tb_actual;
     var rows = p.entries.map(function(e){
-      var s = e.picks ? score(e.picks, p.results) : {pts:0, right:0, max:0};
-      return {e:e, pts:s.pts, max:s.max, off:(act && e.tb) ? Math.abs(e.tb - act) : 999};
+      var sc = e.picks ? score(e.picks, p.results) : {pts:0, right:0, max:0};
+      return {e:e, pts:sc.pts, right:sc.right, max:sc.max, off:(act && e.tb) ? Math.abs(e.tb - act) : 999, rank:0};
     });
-    rows.sort(function(a, b){ return b.pts - a.pts || (act ? a.off - b.off : 0) || b.max - a.max || a.e.name.localeCompare(b.e.name); });
-    var h = '<h2>Scoreboard</h2><div class="sb"><div><b>' + nfin + '</b>of 11 games final</div><div><b>' + rows.length + '</b>of ' + ROSTER.length +
-      ' brackets in</div><div><b>' + (rows.length && nfin && shown ? rows[0].pts : 0) + '</b>points to lead</div></div>';
-    if (!rows.length) h += '<p class="note">No brackets are in yet. Be the first.</p><p><button type="button" class="big" data-tab="picks">Make my picks</button></p>';
+    rows.sort(function(a, b){ return b.pts - a.pts || (act ? a.off - b.off : 0) || a.e.name.localeCompare(b.e.name); });
+    var last = null, rank = 0;
+    rows.forEach(function(r, i){ var key = r.pts + (act ? '/' + r.off : ''); if (key !== last) { rank = i + 1; last = key; } r.rank = rank; });
+    return rows;
+  }
+  function drawStandings(){
+    var p = state, act = p.tb_actual, nfin = count(p.results), shown = p.closed, rows = ranking();
+    var h = '<h2>Scoreboard</h2><div class="sb"><div><b>' + nfin + '</b>of 11 games final</div><div><b>' + rows.length + '</b>brackets in</div><div><b>' +
+      (rows.length && nfin && shown ? rows[0].pts : 0) + '</b>points to lead</div></div>';
+    if (!rows.length) h += '<p class="note">No brackets are in yet.</p>';
     else if (!shown) {
       h += '<p class="note">Everyone\'s picks stay hidden until the games start.</p>';
       rows.forEach(function(r){ h += '<div class="row"><div class="who"><b>' + esc(r.e.name) + '</b><span>Bracket is in</span></div><div class="pts">✓</div></div>'; });
     } else {
-      h += '<p class="note">Tap a name to see that bracket.</p>';
+      h += '<p class="note">Tap a name to see that person\'s full bracket.</p>';
       if (act) h += '<p class="note">Title game total: ' + act + ' points. Ties go to the closest guess.</p>';
-      var rank = 0, last = null;
-      rows.forEach(function(r, i){
+      rows.forEach(function(r){
         if (!r.e.picks) return;
-        var key = r.pts + (act ? '/' + r.off : '');
-        if (key !== last) { rank = i + 1; last = key; }
-        var ch = TEAMS[r.e.picks[10]], open = openRow === r.e.name;
-        h += '<button type="button" class="row' + (rank === 1 && nfin ? ' lead' : '') + '" data-act="open" data-n="' + esc(r.e.name) + '" aria-expanded="' + open + '"><div class="rk">' + rank +
-          '</div><div class="who"><b>' + esc(r.e.name) + '</b><span><i class="dot" style="--tc:' + ch.c + '"></i>' + esc(ch.n) + ' to win it all' +
-          (r.e.tb ? '<br>Tiebreaker guess: ' + r.e.tb + (act ? ' (off by ' + r.off + ')' : '') : '') + '</span></div>' +
+        var ch = TEAMS[r.e.picks[10]];
+        h += '<button type="button" class="row' + (r.rank === 1 && nfin ? ' lead' : '') + '" data-act="open" data-n="' + esc(r.e.name) + '"><div class="rk">' + r.rank +
+          '</div><div class="who"><b>' + esc(r.e.name) + '</b><span>' + r.right + ' of ' + nfin + ' right<br><i class="dot" style="--tc:' + ch.c + '"></i>Champion pick: ' + esc(ch.n) + '</span></div>' +
           '<div class="pts">' + r.pts + '<small>' + r.max + ' possible</small></div></button>';
-        if (open) {
-          h += '<div class="detail">';
-          G.forEach(function(g, i){
-            var res = p.results[i], pk = r.e.picks[i], cls = res ? (res === pk ? 'y' : 'n') : '';
-            h += '<div><span>' + esc(g.t || 'First round, game ' + (i + 1)) + '</span><b class="' + cls + '">' + esc(TEAMS[pk].n) + (res === pk ? ' +' + PTS[g.r] : '') + '</b></div>';
-          });
-          h += '</div>';
-        }
       });
     }
     var wait = waiting();
     if (wait.length && !p.closed) h += '<div class="warn"><b>Still waiting on ' + wait.length + ':</b> ' + esc(wait.join(', ')) + '</div>';
-    h += '<h2>How scoring works</h2><p class="note">Every round is worth more than the one before it, so the later games matter most. A perfect bracket is ' + G.reduce(function(t, g){ return t + PTS[g.r]; }, 0) + ' points. If two people tie, the one whose guess is closest to the total points scored in the championship game wins.</p><div class="legend">';
+    h += '<h2>How scoring works</h2><p class="note">Every round is worth more than the one before it. A perfect bracket is ' + G.reduce(function(t, g){ return t + PTS[g.r]; }, 0) +
+      ' points. If two people tie, the one whose guess is closest to the total points scored in the championship game wins.</p><div class="legend">';
     ROUNDS.forEach(function(name, r){ h += '<div><b>' + PTS[r] + '</b>' + name + '</div>'; });
     h += '</div>';
-    var done = G.map(function(g, i){ return p.results[i] ? '<div><span>' + esc(gameName(p.results, i)) + '</span><b>' + esc(TEAMS[p.results[i]].n) + '</b></div>' : ''; }).join('');
+    var done = G.map(function(g, i){ return p.results[i] ? '<div><span>' + esc(gameName(p.results, i)) + '</span><b>' + esc(TEAMS[p.results[i]].n) + ' won</b></div>' : ''; }).join('');
     if (done) h += '<h2>Winners so far</h2><div class="detail" style="margin-top:12px">' + done + '</div>';
+    view.innerHTML = h;
+  }
+
+  /* ---------- brackets: read-only, straight from the saved picks ---------- */
+  function roTeam(t, on){
+    var T = TEAMS[t];
+    return '<div class="team ro' + (on ? ' on' : '') + '"><span class="badge" style="background:' + T.bg + ';color:' + T.fg + '" aria-hidden="true">' + T.a +
+      '</span><span class="seed">' + T.s + '</span><span class="tn">' + esc(T.n) + '</span>' + (on ? '<span class="pk">Their pick</span>' : '') + '</div>';
+  }
+  function drawBrackets(){
+    var rows = ranking().filter(function(r){ return r.e.picks; });
+    if (!rows.length) { view.innerHTML = '<h2>Brackets</h2><p class="note">No brackets to show yet.</p>'; return; }
+    var names = rows.map(function(r){ return r.e.name; }).sort(function(a, b){
+      var x = ROSTER.indexOf(a), y = ROSTER.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || a.localeCompare(b); });
+    if (names.indexOf(viewName) < 0) viewName = names.indexOf(sentAs) >= 0 ? sentAs : null;
+    var h = '<h2>Brackets</h2><p class="note">Tap a name to see the picks saved for that person.</p><div class="names">' + names.map(function(n){
+      return '<button type="button" class="nm' + (viewName === n ? ' on' : '') + '" data-act="view" data-n="' + esc(n) + '" aria-pressed="' + (viewName === n) + '">' + esc(n) + '</button>'; }).join('') + '</div>';
+    var me = rows.filter(function(r){ return r.e.name === viewName; })[0];
+    if (me) {
+      var pk = me.e.picks, res = state.results, out = {};
+      G.forEach(function(g, i){ if (res[i]) { var A = side(res, g.a), B = side(res, g.b); out[res[i] === A ? B : A] = 1; } });
+      h += '<div id="bk"></div><div class="sb"><div><b>' + me.pts + '</b>points</div><div><b>' + me.rank + '</b>place of ' + rows.length + '</div><div><b>' + me.max + '</b>still possible</div></div>' +
+        '<p class="note"><b>' + esc(viewName) + '</b> picked <b>' + esc(TEAMS[pk[10]].n) + '</b> to win it all.' + (me.e.tb ? ' Tiebreaker guess: ' + me.e.tb + ' total points.' : '') + '</p>';
+      ROUNDS.forEach(function(name, r){
+        h += '<div class="rh"><h2>' + name + '</h2><span>' + PTS[r] + ' points each</span></div>';
+        G.forEach(function(g, i){
+          if (g.r !== r) return;
+          var A = side(pk, g.a), B = side(pk, g.b), st;
+          if (res[i]) st = res[i] === pk[i] ? '<div class="st y">✓ Correct. +' + PTS[r] + ' points</div>' : '<div class="st n">✗ Missed. ' + esc(TEAMS[res[i]].n) + ' won.</div>';
+          else if (out[pk[i]]) st = '<div class="st n">✗ ' + esc(TEAMS[pk[i]].n) + ' is already out.</div>';
+          else st = '<div class="st">Not played yet. ' + G[i].w + '</div>';
+          h += '<section class="game"><div class="gmeta"><b>' + esc(g.t || TEAMS[g.a].n + ' at ' + TEAMS[g.b].n) + '</b></div>' + roTeam(A, pk[i] === A) + roTeam(B, pk[i] === B) + st + '</section>';
+        });
+      });
+    }
     view.innerHTML = h;
   }
 
@@ -451,7 +489,8 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
     }
     else if (act === 'pick') { setPick(draft.picks, g, t, false); sendNote = null; saveDraft(); drawGames(); }
     else if (act === 'send') send();
-    else if (act === 'open') { openRow = openRow === n ? null : n; drawStandings(); }
+    else if (act === 'open') { viewName = n; go('brackets'); }
+    else if (act === 'view') { viewName = n; drawBrackets(); var k = $('bk'); if (k) k.scrollIntoView({behavior:'smooth', block:'start'}); }
     else if (act === 'boss') go('commissioner');
     else if (act === 'unlock') {
       var v = $('pin').value; if (!v) return;
