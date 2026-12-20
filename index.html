@@ -159,7 +159,7 @@ function score(picks, res){
   });
   return {pts:pts, right:right, max:pts + left};
 }
-var VERSION = "1797621045504";
+var VERSION = "1797775451066";
 var CFG = {"url":"https://swtzyaanwwreqtxuocoa.supabase.co","key":"sb_publishable_2ZuiuovLrzzliFYxyJWrgQ_hfZFf7pd"};
 function cleanName(s){ return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 20); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -325,7 +325,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
     else if (!draft.tb) h += '<div class="warn">Last thing. Type your tiebreaker guess in the box just above.</div>';
     else h += '<div class="ok"><b>' + esc(draft.name) + ', your champion is ' + esc(TEAMS[draft.picks[10]].n) + '.</b><br>' +
       (mine ? 'Your picks are already in. Tap the button to send any changes.' : 'Tap the green button and you are done.') + '</div>';
-    h += '<button type="button" class="big" data-act="send"' + (ok && !busy ? '' : ' disabled') + '>' + (busy ? 'Sending…' : mine ? 'Update my picks' : 'Send my picks') + '</button>';
+    h += '<button type="button" class="big" data-act="send"' + (ok && !busy ? '' : ' disabled') + '>' + (busy ? 'Sending…' : (boss && named && has(draft.name)) ? 'Replace picks for ' + esc(draft.name) : mine ? 'Update my picks' : 'Send my picks') + '</button>';
     if (boss) h += '<p class="note" style="margin-top:18px">Commissioner: this also works for anyone who tells you their picks. Tap their name at the top first.</p>';
     box.innerHTML = h;
   }
@@ -437,7 +437,18 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
     if (b.dataset.tab) return go(b.dataset.tab);
     var act = b.dataset.act, g = +b.dataset.g, t = b.dataset.t, n = b.dataset.n;
     if (act !== 'remove') armed = null;
-    if (act === 'who') { draft.name = n; sendNote = null; saveDraft(); drawNames(); drawSend(); }
+    if (act === 'who') {
+      if (n !== draft.name) {
+        /* each name keeps its own picks on this phone, so one person's picks never carry over to the next */
+        var shelf = {}; try { shelf = JSON.parse(store('fb-shelf')) || {}; } catch (e) {}
+        if (draft.name) shelf[draft.name] = {tb:draft.tb, picks:draft.picks};
+        var old = shelf[n], blank = G.map(function(){ return null; });
+        draft = {name:n, tb:(old && +old.tb > 0 && +old.tb < 300) ? +old.tb : null, picks:(old && validPicks(old.picks)) ? old.picks : blank};
+        store('fb-shelf', JSON.stringify(shelf));
+        if ($('tb')) $('tb').value = draft.tb || '';
+      }
+      sendNote = null; saveDraft(); drawNames(); drawGames();
+    }
     else if (act === 'pick') { setPick(draft.picks, g, t, false); sendNote = null; saveDraft(); drawGames(); }
     else if (act === 'send') send();
     else if (act === 'open') { openRow = openRow === n ? null : n; drawStandings(); }
